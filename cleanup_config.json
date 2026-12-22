@@ -1,0 +1,43 @@
+{
+  "jobName": "Daily Log Cleanup",
+  "version": "1.0",
+  "enabled": true,
+  "dryRun": false,
+  "defaultDaysOld": 30,
+  "maxTotalSizeMB": 1024.5,
+  "lastRunError": null,
+  "logging": {
+    "level": "INFO",
+    "logPath": "C:\\Temp\\Logs\\cleanup.log",
+    "reportPath": "C:\\Temp\\Logs\\cleanup_report.csv"
+  },
+  "targets": [
+    {
+      "name": "Application Logs",
+      "path": "C:\\Temp\\AppLogs",
+      "daysOld": 30,
+      "filters": [
+        "*.log",
+        "*.txt"
+      ],
+      "recursive": true
+    },
+    {
+      "name": "Temporary Cache",
+      "path": "C:\\Temp\\Cache",
+      "daysOld": 7,
+      "filters": [
+        "*.tmp",
+        "*.bak"
+      ],
+      "recursive": false
+    }
+  ],
+  "notifications": {
+    "emailOnError": true,
+    "recipients": [
+      "it-alerts@example.com",
+      "oncall@example.com"
+    ]
+  }
+}
